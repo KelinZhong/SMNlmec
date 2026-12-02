@@ -7,7 +7,7 @@ data {
   vector[N_obs] yobs;      // y-obs
   vector[N_cens] ycen;      // y-cens
   vector[N_complete] rho;     //indicador de censuras
-  int<lower=1,upper=n> ind[N_complete];
+  array[N_complete] int<lower=1,upper=n> ind;
   matrix[N_complete,l] x;  //covariates
 }
 

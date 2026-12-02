@@ -21,7 +21,7 @@ functions{
      
      for(i in 1:nj){
        for(j in 1:nj){
-         lag = fabs(tt[i]-tt[j]);
+         lag = abs(tt[i]-tt[j]);
          mat[i,j] = pow(phi1_set, pow(lag,phi2_set));
        }
      }     
@@ -38,8 +38,8 @@ functions{
     vector[nj_obs] y_nj_obs;
     vector[nj_obs] mu_obs;
     vector[nj_cens] mu_cens;
-    int cens_ind[nj_cens];
-    int obs_ind[nj_obs];
+    array[nj_cens] int cens_ind;
+    array[nj_obs] int obs_ind;
     int l;
     int m;
     
@@ -95,8 +95,8 @@ functions{
     matrix[nj_cens,nj_cens] var11;
     matrix[nj_cens,nj_obs] var12;
     matrix[nj_obs,nj_cens] var21;
-    int cens_ind[nj_cens];
-    int obs_ind[nj_obs];
+    array[nj_cens] int cens_ind;
+    array[nj_obs] int obs_ind;
     int l;
     int m;
     
@@ -195,10 +195,10 @@ data {
      
      vector[N_complete] y_complete;
      vector[N_complete] rho; // censored indicator
-     int njvec[n]; // number of observation in each subject
-     int cens_nj[n]; // censored number in each subject
+     array[n] int njvec; // number of observation in each subject
+     array[n] int cens_nj; // censored number in each subject
 
-     int<lower=1,upper=n> ind[N_complete];
+     array[N_complete] int<lower=1,upper=n> ind;
 }
 
 transformed data{
